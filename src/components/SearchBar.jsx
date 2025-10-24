@@ -2,6 +2,11 @@ import "./SearchBar.css";
 
 export function SearchBar({ username, setUsername, onSearch }) {
 
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        onSearch(username);
+    }
+    
     return (
         <form onSubmit={handleSubmit} className="search-bar">
             <input

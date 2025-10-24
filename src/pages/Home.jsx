@@ -12,6 +12,26 @@ export function Home() {
 
     const handleSearch = async (username) => {
         setLoading(true);
+        setError("");
+        setUser(null);
+        setRepos([]);
+
+        try{
+            //Chamar as funções da API
+            const userData = await getUser(username);
+            const userRepos = await getUserRepos(username);
+
+            //Atualizar o estado com os dados recebidos
+            setUser(userData);
+            setRepos(userRepos);
+
+        }catch (err) {
+            setError("Erro ao buscar dados do usuário");
+        }finally{
+            setLoading(false);
+        }
+
+
     };
 
     return (
@@ -19,6 +39,13 @@ export function Home() {
             <h1 style={{ textAlign: "center", marginBottom: "24px" }}>
                 Buscador de Perfis GitHub
             </h1>
+
+            <SearchBar
+                username={username}
+                setUsername={setUsername}
+                onSearch={handleSearch}
+            />
+
 
 
             {loading && <p style={{ textAlign: "center" }}>Carregando...</p>}
